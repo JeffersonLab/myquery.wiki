@@ -1,4 +1,4 @@
-# Python
+## Python
 The commonly used HTTP request module, requests, ships with an embedded certificate trust store and does not by default use the system trust store.  On Linux, this means that you must specify the path to the system trust store (a PEM file) as the value to the verify parameter.
 
 ````
