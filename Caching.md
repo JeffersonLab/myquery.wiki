@@ -24,6 +24,6 @@ One strategy to avoid future requests is to modify all query end boundaries to b
 An even more complicated strategy could be used to partition data by some consistent "cache-line", say a week, then caches could be even more reusable.   This is not possible with some queries as some cannot simply be "glued" together, for example integrated data is dependent on prior events in the requested interval bounds.
 
 ## Cache Cleanup
-Web browser caches generally have reasonable limits and a first in first out eviction policy.    Apache mod_disk_cache does NOT clean up the cache in any way and does not set limits.   Once the OS disk partition is full (and OS is throwing errors) Apache will ignore the cache altogether.  A cron job should be configured to run the Apache htcacheclean application periodically.
+Web browser caches generally have reasonable limits and a first in first out eviction policy.    Apache mod_disk_cache does NOT set limits and only removes expired content.   Once the OS disk partition is full (and OS is throwing errors) Apache will ignore the cache altogether.  A cron job should be configured to run the Apache htcacheclean application periodically.
 
 Currently the maximum HTTP expiration duration of one year is used whenever caching is enabled.  Perhaps a custom client-cache-hint header could be used to advise the server of how reusable a generated response is likely to be in order to determine a variable expiration duration?   Or perhaps the server should simply not use maximum of 1 year and instead use smaller value?
