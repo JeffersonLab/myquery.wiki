@@ -11,8 +11,8 @@ chown apache:apache apache
 ```
 Then restart Apache.
 
-## Don't Overflow Shared (reverse proxy) Cache
+## Server Should Avoid Overflowing Shared (reverse proxy) Cache
 Some data like regular historic raw (not downsampled) events probably should not be cached in the shared cache as it has finite resources.  Instead raw archive data should only be cached by the client requesting the data.  The myquery application will use HTTP header "Cache-Control: private" for all cacheable data except for downsampled data such that the shared cache only contains downsampled data.
 
-## Avoid Uncacheable Queries
+## Client's Should Avoid Uncacheable Queries
 Responses from queries requesting data in the future generally cannot be cached since the data may change.  A common example is requesting the "current year" of a PV.  In this case the end boundary of the interval is in the future.  The myquery application will set the HTTP cache headers to no-cache in this scenario.  Since the Archiver will always return zero results for future events, there is no reason to request data that overlaps the future (other than perhaps simplicity of query construction) and the cost of doing so can be significant for repeat queries.  One strategy is to modify all query end boundaries to be no greater than midnight "today".  Using a consistent end boundary increases the chance that the query can be reused (anyone requesting "current year" for a PV anytime "today" can receive cached response).  An even more complicated system could be used to partition data by some consistent "cache-line", say a week, then caches could be even more reusable.   This is not possible with some queries as some cannot simply be "glued" together, for example integrated data is dependent on prior events in the requested interval bounds.
