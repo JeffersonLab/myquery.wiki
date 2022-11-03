@@ -162,5 +162,6 @@ Miscellaneous Events
    - ORIGIN_OF_CHANNELS_HISTORY
    - CHANNELS_PRIOR_DATA_MOVED_OFFLINE
    - CHANNELS_PRIOR_DATA_DISCARDED
+   - NAN_OR_INFINITY
 
 Disconnection events are also flagged with the presence of the attribute 'x' for convenience. 
