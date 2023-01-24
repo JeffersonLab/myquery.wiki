@@ -11,4 +11,4 @@ jsonp=<function name>
 ````
 and the jsonp function name returned will be _&lt;function name&gt;_.
 
-*Note*: JSONP should generally be avoided as it is a hack; instead setup your web server to reverse proxy the myquery server if they are not the same.
+*Note*: JSONP should generally be avoided as it is a hack; instead setup your web server to reverse proxy the myquery server if they are not the same, or configure [CORS](https://github.com/JeffersonLab/myquery#cors).
