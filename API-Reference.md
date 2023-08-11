@@ -261,7 +261,7 @@ _**Path:** myquery/mystats_
 **Response JSON Format**   
 *On Success (HTTP 200 Response Code):*   
 ````
-
+{
   "channels": {
     "<PV_NAME_1>": {
       "metadata": {
