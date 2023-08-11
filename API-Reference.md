@@ -1,6 +1,9 @@
+### Table of Contents
 [Interval](#multiple-event-query-interval)  
 [Point](#single-event-query-point)  
-[Channel](#wildcard-pv-lookup-query-channel)
+[Channel](#wildcard-pv-lookup-query-channel)  
+[MySampler](#mysampler)  
+[MyStats](#mystats)  
 
 ### Multiple Event Query (Interval)   
 Query for all events on the timeline between the begin (inclusive) and end (exclusive) dates.
@@ -211,11 +214,10 @@ Error response format example:
 ````json
 {
   "channels": {
-    "<channel_name1": {
+    "<channel_name1>": {
       "error": "<error reason>",
     },
-    "<channel_name2": {
-      ...
+    "<channel_name2>": { ...
     }
   }
 }
