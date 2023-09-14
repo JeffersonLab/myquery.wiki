@@ -4,9 +4,8 @@
 See this wiki [API reference](https://github.com/JeffersonLab/myquery/wiki/API-Reference) for details.
 
 ### Current Server
-Example using the public epicweb.jlab.org server and the history archiver deployment.  This services requires JLab username/password authentication if not on an internal JLab network.
+Example using the public epicweb.jlab.org server and the history archiver deployment.  This service requires JLab authentication if not on an internal JLab network.  Please run your software from onsite.
 
-**Internal Network Example**
 ```python
 import requests
 import pandas as pd
@@ -18,31 +17,6 @@ df = pd.DataFrame(r.json()['data'])
 df.rename(columns={'d':'Date', 'v':'JWS_Humidity'}, inplace=True)
 print(df)
 ```
-
-**External Netowrk Example**
-```python
-import requests
-import getpass
-import pandas as pd
-
-query_root = "https://epicsweb.jlab.org/myquery"
-url = f"{query_root}/interval?c=RBM09_DsRt_LE&b=2019-01-01&e=2019-03-03&l=&t=graphical&m=history&f=&v="
-# Create a session and login
-jlab_username = input("Username: ")
-jlab_password = getpass.getpass()
-s = requests.Session()
-r = s.post(query_root, data={'httpd_username': jlab_username, 'httpd_password': jlab_password})
-
-# Optionally check for r.status_code == 200 to see if login worked.
-
-# Make your queries from that session and process the data
-r = s.get(url)
-df = pd.DataFrame(r.json()['data'])
-df.rename(columns={'d':'Date', 'v':'JWS_Humidity'}, inplace=True)
-print(df)
-```
-
-
 
 ### Deprecated Old Server
 **THIS EXAMPLE SHOWS YOU HOW TO USE THE OUTDATED MYAWEB.ACC.JLAB.ORG SERVER.  THIS SERVER USED AN INTERNAL JLAB CERTIFICATE AND NEEDED SPECIAL HANDLING ON SOME SYSTEMS.**
