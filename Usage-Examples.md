@@ -22,13 +22,18 @@ print(df)
 **External Netowrk Example**
 ```python
 import requests
+import getpass
 import pandas as pd
 
 query_root = "https://epicsweb.jlab.org/myquery"
 url = f"{query_root}/interval?c=RBM09_DsRt_LE&b=2019-01-01&e=2019-03-03&l=&t=graphical&m=history&f=&v="
 # Create a session and login
+jlab_username = input("Username: ")
+jlab_password = getpass.getpass()
 s = requests.Session()
-r = s.post(query_root, data={'httpd_username': '<jlab_username>', 'httpd_password': '<jlab_password>'})
+r = s.post(query_root, data={'httpd_username': jlab_username, 'httpd_password': jlab_password})
+
+# Optionally check for r.status_code == 200 to see if login worked.
 
 # Make your queries from that session and process the data
 r = s.get(url)
