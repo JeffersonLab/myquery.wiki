@@ -51,7 +51,7 @@ The commonly used HTTP request module, requests, ships with an embedded certific
 
 
 
-```
+```python
 import requests
 import pandas as pd
 
@@ -68,7 +68,7 @@ Windows is more complicated since it's trust store is in the registry.  Base Pyt
 
 This is a modified example pulled from https://stackoverflow.com/questions/42981429/ssl-failure-on-windows-using-python-requests
 
-````
+```python
 import requests
 import pandas as pd
 from requests.adapters import HTTPAdapter
@@ -90,4 +90,4 @@ r = s.get(url)
 df = pd.DataFrame(r.json()['data'])
 df.rename(columns={'d':'Date', 'v':'JWS_Humidity'}, inplace=True)
 print(df)
-````
+```
