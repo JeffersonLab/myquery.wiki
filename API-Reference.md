@@ -21,7 +21,7 @@ _**Path:** myquery/interval_
 | t     | type of sampling                                             | String: 'graphical', 'simpleevent', 'myget', 'mysampler'   | NO       | 'graphical'                                |      
 | m     | MYA deployment                                               | String                                                     | NO       | 'ops'                                      |      
 | f     | Fractional seconds time digits                               | Integer (0-6)                                              | NO       | 0 (ISO 8601 only)                          |    
-| v     | Fractional floating value digits                             | Integer (0-9)                                              | NO       | 6 (floats only)                            |
+| v     | Significant figures                             | Integer (1-18)                                              | NO       | 6 (floats only)                            |
 | d     | Data update events only (ignore info events)                 | Boolean, true if parameter exits                           | NO       | All events returned (update and info)      |
 | p     | Include prior point (guarantee at least one point in result) | Boolean, true if parameter exists                          | NO       | Prior point isn't included                 |   
 | s     | Enumerations as strings                                      | Boolean, true if parameter exists                          | NO       | Enumerations presented as ordinal number   |   
@@ -84,7 +84,7 @@ _**Path:** myquery/point_
 | t     | Time of interest date with optional time                     | String in ISO 8601 format (YYYY-MM-DD[Thh:mm:[ss]]) | YES      |                                                |
 | m     | MYA deployment                                               | String                                              | NO       | 'ops'                                          |      
 | f     | Fractional seconds time digits                               | Integer (0-6)                                       | NO       | 0 (ISO 8601 only)                              |
-| v     | Fractional floating value digits                             | Integer (0-38)                                      | NO       | 6 (floats only)                                |  
+| v     | Significant figures                             | Integer (1-18)                                      | NO       | 6 (floats only)                                |  
 | d     | Data update events only (ignore info events)                 | Boolean, true if parameter exits                    | NO       | All events returned (update and info)          |
 | w     | Get closest event greater than time of interest              | Boolean, true if parameter exists                   | NO       | Get closest event less than time of interest   |
 | x     | Closest event is exclusive of time of interest               | Boolean, true if parameter exists                   | NO       | Closest event is inclusive of time of interest |
@@ -167,7 +167,7 @@ _**Path:** myquery/mysampler_
 | s     | Step size between samples in milliseconds                    | Integer                                             | YES      |                                                |
 | m     | MYA deployment                                               | String                                              | NO       | 'ops'                                          |      
 | f     | Fractional seconds time digits in response                   | Integer (0-6)                                       | NO       | 0 (ISO 8601 only)                              |
-| v     | Fractional floating value digits in response                 | Integer (0-38)                                      | NO       | 6 (floats only)                                |  
+| v     | Significant figures                 | Integer (1-18)                                      | NO       | 6 (floats only)                                |  
 | d     | Data update events only (ignore disconnect events)           | Boolean, true if parameter exits                    | NO       | All events returned (update and info)          |
 | e     | Enumerations as strings                                      | Boolean, true if parameter exists                   | NO       | Enumerations presented as ordinal number       |
 | u     | Timestamps as milliseconds from UNIX Epoch                   | Boolean, true if parameter exists                   | NO       | Timestamps are returned in ISO 8601 format     | 
@@ -253,7 +253,7 @@ _**Path:** myquery/mystats_
 | n     | Number of bins to calculated statistics over                 | Integer                                             | YES      |                                                |
 | m     | MYA deployment                                               | String                                              | NO       | 'ops'                                          |      
 | f     | Fractional seconds time digits in response                   | Integer (0-6)                                       | NO       | 0 (ISO 8601 only)                              |
-| v     | Fractional floating value digits in response                 | Integer (0-38)                                      | NO       | 6 (floats only)                                |  
+| v     | Significant figures                 | Integer (1-18)                                      | NO       | 6 (floats only)                                |  
 | d     | Data update events only (ignore disconnect events)           | Boolean, true if parameter exits                    | NO       | All events returned (update and info)          |
 | u     | Timestamps as milliseconds from UNIX Epoch                   | Boolean, true if parameter exists                   | NO       | Timestamps are returned in ISO 8601 format     | 
 | a     | Timestamps as milliseconds at the server zone offset         | Boolean, true if parameter exists                   | NO       | Timestamps milliseconds in UTC                 |
