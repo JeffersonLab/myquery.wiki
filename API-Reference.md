@@ -172,6 +172,7 @@ _**Path:** myquery/mysampler_
 | e     | Enumerations as strings                                      | Boolean, true if parameter exists                   | NO       | Enumerations presented as ordinal number       |
 | u     | Timestamps as milliseconds from UNIX Epoch                   | Boolean, true if parameter exists                   | NO       | Timestamps are returned in ISO 8601 format     | 
 | a     | Timestamps as milliseconds at the server zone offset         | Boolean, true if parameter exists                   | NO       | Timestamps milliseconds in UTC                 |
+| x     | Which sampling strategy to use, streaming (s) or n_queries (n) | String | NO       | n_queries strategy                |
 
 **Response JSON Format**   
 *On Success (HTTP 200 Response Code):*   
